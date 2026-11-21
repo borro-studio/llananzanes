@@ -45,7 +45,7 @@ EXPERIENCIAS = {
         titulo="Senderismo y trekking",
         descripcion="Rutas con historia cerca de El Mirador de Llananzanes, en Aller (Asturias): Peña Mea, las Foces del Pino y el hayedo del Gumial.",
         hero="experiencia-senderismo-y-trekking", hero_alt="Sendero de montaña entre bosques y prados en el concejo de Aller",
-        etiqueta="Todo el año", ancla="rutas", historia_completa=False, formato="mapa",  # solo el resumen (texto completo del cliente guardado abajo) ver="Ver las rutas",
+        etiqueta="Todo el año", ancla="rutas", historia_completa=False, formato="mapa", sin_presentacion=True, ver="Ver las rutas",  # solo el resumen (texto completo del cliente guardado abajo)
         entrada="Rutas para todos los niveles, desde paseos en familia hasta alta montaña. Y en cada una, una historia.",
         titular="Caminos que ya pisaron <em>otros antes que tú.</em>",
         intro="Bosques centenarios, ríos, brañas y cumbres con vistas inolvidables. Muy cerca de la casa salen rutas por los lugares más emblemáticos de Aller y de la Cordillera Cantábrica.",
@@ -144,7 +144,6 @@ def rutas_mapa(e, creditos):
     <div class="ruta__velo" aria-hidden="true"></div>
     <div class="wrap ruta__in">
       <div class="ruta__card">
-        <span class="eyebrow">0{i + 1} · {e["bloque_eti"]}</span>
         <h3 id="ruta-{i}">{x["nombre"]}</h3>
         <p>{x["texto"]}</p>
         <div class="ruta__datos">
@@ -212,6 +211,15 @@ def pagina(slug, e, cab, pie):
       {creditos}
     </div>
   </section>'''
+    presentacion = "" if e.get("sin_presentacion") else f'''  <!-- Presentación -->
+  <div class="tone-forest welcome">
+    <div class="watermark" aria-hidden="true"></div>
+    <section class="cintro">
+      <div class="wrap">
+        <h2 class="reveal">{e['titular']}</h2>
+        <div class="reveal" style="--d:.1s"><p>{e['intro']}</p></div>
+      </div>
+'''
     x = e.get("extra")
     extra = f'''  <!-- Bloque extra -->
   <section class="xp-extra tone-night" aria-labelledby="ex-t">
@@ -246,15 +254,7 @@ def pagina(slug, e, cab, pie):
     </div>
   </section>
 
-  <!-- Presentación -->
-  <div class="tone-forest welcome">
-    <div class="watermark" aria-hidden="true"></div>
-    <section class="cintro">
-      <div class="wrap">
-        <h2 class="reveal">{e['titular']}</h2>
-        <div class="reveal" style="--d:.1s"><p>{e['intro']}</p></div>
-      </div>
-    </section>
+{presentacion}    </section>
   </div>
 
 {rutas_mapa(e, creditos) if e.get("formato") == "mapa" else estaciones}
