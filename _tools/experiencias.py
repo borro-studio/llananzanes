@@ -126,7 +126,7 @@ EXPERIENCIAS = {
         entrada="Cielos limpios, lejos de la contaminación lumínica de las ciudades.",
         textos=[
             "Disfruta de uno de los mayores espectáculos de la naturaleza bajo algunos de los cielos más limpios del norte de España. Lejos de la contaminación lumínica de las ciudades, el entorno de Mirador de Llananzanes ofrece unas condiciones privilegiadas para observar miles de estrellas, planetas, constelaciones y la Vía Láctea.",
-            "Podrás participar en salidas guiadas con especialistas, aprender a identificar el cielo nocturno y contemplar el universo a través de telescopios profesionales. Una experiencia única para parejas, familias y amantes de la naturaleza que cobra un valor especial durante eventos astronómicos como el eclipse solar de agosto de 2026.",
+            "Podrás participar en salidas guiadas con especialistas, aprender a identificar el cielo nocturno y contemplar el universo a través de telescopios profesionales. Una experiencia única para parejas, familias y amantes de la naturaleza.",
         ],
         cierre="Reserva <em>tu escapada.</em>",
     ),
