@@ -87,6 +87,49 @@ EXPERIENCIAS = {
         nota="Distancias, desniveles y trazados orientativos, a partir de los senderos señalizados de OpenStreetMap; tiempos en coche desde Llananzanes (Aller). Antes de salir, consulta el parte meteorológico: en la montaña asturiana la niebla cambia rápido.",
         cierre="Reserva <em>tu ruta.</em>", cierre_foto="home-reserva",
     ),
+    "avistamiento-del-oso-pardo": dict(
+        titulo="Avistamiento del oso pardo", formato="simple", sin_presentacion=True, ancla="texto", ver="Saber más",
+        descripcion="Avistamiento del oso pardo cantábrico cerca de El Mirador de Llananzanes, en Aller (Asturias).",
+        hero="experiencia-avistamiento-del-oso-pardo", hero_alt="Osa parda con su cría en una ladera de la Cordillera Cantábrica", etiqueta="Fauna",
+        entrada="El oso pardo cantábrico, en libertad y desde observatorios autorizados.",
+        textos=[
+            "Vive una de las experiencias más emocionantes que ofrece la naturaleza asturiana: la posibilidad de observar al emblemático oso pardo cantábrico en libertad. Acompañado por guías especializados y siempre desde observatorios autorizados, podrás descubrir el comportamiento de esta especie única en un entorno protegido y con el máximo respeto por la fauna.",
+            "Durante la actividad también tendrás la oportunidad de conocer otras especies emblemáticas de la Cordillera Cantábrica y aprender sobre la conservación de uno de los ecosistemas mejor preservados de España.",
+        ],
+        cierre="Reserva <em>tu escapada.</em>",
+    ),
+    "observacion-de-aves": dict(
+        titulo="Observación de aves", formato="simple", sin_presentacion=True, ancla="texto", ver="Saber más",
+        descripcion="Observación de aves en el valle de Aller, cerca de El Mirador de Llananzanes (Asturias).",
+        hero="experiencia-observacion-de-aves", hero_alt="Águila posada sobre una roca con el valle al fondo", etiqueta="Todo el año",
+        entrada="Águilas, buitres, halcones y búhos en el valle de Aller, durante todo el año.",
+        textos=[
+            "La riqueza natural del valle de Aller convierte esta zona en un lugar privilegiado para la observación de aves durante todo el año. Equipado con prismáticos y acompañado por guías especializados, podrás descubrir algunas de las especies más representativas de la Cordillera Cantábrica en su hábitat natural.",
+            "Águilas, buitres, halcones, búhos y numerosas aves forestales forman parte de un entorno que sorprenderá tanto a aficionados como a quienes quieran iniciarse en el apasionante mundo de la ornitología.",
+        ],
+        cierre="Reserva <em>tu escapada.</em>",
+    ),
+    "gastronomia-y-productos-locales": dict(
+        titulo="Gastronomía y productos locales", formato="simple", sin_presentacion=True, ancla="texto", ver="Saber más",
+        descripcion="Gastronomía y productos locales de la montaña asturiana cerca de El Mirador de Llananzanes, en Aller.",
+        hero="experiencia-gastronomia-y-productos-locales", hero_alt="Sidra escanciada en un vaso", etiqueta="Sabores",
+        entrada="Queserías, sidrerías y cocina de montaña: Asturias también se descubre en la mesa.",
+        textos=[
+            "Descubre la esencia de Asturias a través de su gastronomía. Te ayudaremos a encontrar experiencias donde conocer queserías artesanas, sidrerías tradicionales y productores locales, además de disfrutar de degustaciones y restaurantes donde saborear la cocina típica de la montaña asturiana. Una forma diferente de conocer el territorio a través de sus sabores y de las personas que mantienen vivas sus tradiciones.",
+        ],
+        cierre="Reserva <em>tu escapada.</em>",
+    ),
+    "salidas-astronomicas": dict(
+        titulo="Salidas astronómicas", formato="simple", sin_presentacion=True, ancla="texto", ver="Saber más",
+        descripcion="Salidas astronómicas bajo los cielos limpios de Aller, cerca de El Mirador de Llananzanes (Asturias).",
+        hero="experiencia-salidas-astronomicas", hero_alt="La Vía Láctea sobre las cumbres de la cordillera", etiqueta="Noches",
+        entrada="Cielos limpios, lejos de la contaminación lumínica de las ciudades.",
+        textos=[
+            "Disfruta de uno de los mayores espectáculos de la naturaleza bajo algunos de los cielos más limpios del norte de España. Lejos de la contaminación lumínica de las ciudades, el entorno de Mirador de Llananzanes ofrece unas condiciones privilegiadas para observar miles de estrellas, planetas, constelaciones y la Vía Láctea.",
+            "Podrás participar en salidas guiadas con especialistas, aprender a identificar el cielo nocturno y contemplar el universo a través de telescopios profesionales. Una experiencia única para parejas, familias y amantes de la naturaleza que cobra un valor especial durante eventos astronómicos como el eclipse solar de agosto de 2026.",
+        ],
+        cierre="Reserva <em>tu escapada.</em>",
+    ),
 }
 
 def concha():
@@ -173,11 +216,30 @@ def rutas_mapa(e, creditos):
     {creditos}
   </div>'''
 
+def simple(e):
+    """Página sencilla: el texto de la experiencia con el primer párrafo destacado y un bloque para pedir información."""
+    p = e["textos"]
+    resto = "".join(f"<p>{t}</p>" for t in p[1:])
+    return f'''  <!-- Texto -->
+  <section class="xp-simple" id="{e.get('ancla', 'texto')}">
+    <div class="wrap xp-simple__grid">
+      <p class="xp-simple__lede reveal">{p[0]}</p>
+      <div class="xp-simple__side reveal" style="--d:.1s">
+        {resto}
+        <div class="xp-simple__ask">
+          <h3>¿Quieres más información?</h3>
+          <p>Escríbenos y te contamos.</p>
+          <a class="btn btn--solid" href="{WA}" target="_blank" rel="noopener">Escríbenos por WhatsApp {ICON('arrow-up-right')}</a>
+        </div>
+      </div>
+    </div>
+  </section>'''
+
 def pagina(slug, e, cab, pie):
     cab = re.sub(r"<title>.*?</title>", f"<title>{e['titulo']} | El Mirador de Llananzanes</title>", cab)
     cab = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e["descripcion"]}">', cab)
     sitios = []
-    for i, x in enumerate(e["sitios"]):
+    for i, x in enumerate(e.get("sitios", [])):
         datos = "".join(f"<li><span>{k}</span>{v}</li>" for k, v in x["datos"])
         historia = ""
         if x.get("historia") and e.get("historia_completa", True):
@@ -197,9 +259,10 @@ def pagina(slug, e, cab, pie):
           {ir}
         </div>
       </article>''')
-    cr = [(f'<a href="{x["credito"][2]}" target="_blank" rel="noopener">{x["nombre"]}: {x["credito"][1]}</a>' if x["credito"][2] else f'{x["nombre"]}: {x["credito"][1]}') for x in e["sitios"] if x.get("credito") and len(x["credito"]) > 2]
+    cr = [(f'<a href="{x["credito"][2]}" target="_blank" rel="noopener">{x["nombre"]}: {x["credito"][1]}</a>' if x["credito"][2] else f'{x["nombre"]}: {x["credito"][1]}') for x in e.get("sitios", []) if x.get("credito") and len(x["credito"]) > 2]
     creditos = f'<p class="stations__credits">{e.get("creditos_eti", "Fotos de las estaciones")}: {" · ".join(cr)}.{e.get("creditos_extra", "")}</p>' if cr else ""
-    estaciones = f'''  <!-- Estaciones -->
+    if e.get("formato") == "simple": estaciones = ""
+    else: estaciones = f'''  <!-- Estaciones -->
   <section class="stations" id="{e.get('ancla', 'estaciones')}" aria-labelledby="st-t">
     <div class="wrap">
       <div class="floor__head reveal">
@@ -257,7 +320,7 @@ def pagina(slug, e, cab, pie):
 {presentacion}    </section>
   </div>
 
-{rutas_mapa(e, creditos) if e.get("formato") == "mapa" else estaciones}
+{rutas_mapa(e, creditos) if e.get("formato") == "mapa" else simple(e) if e.get("formato") == "simple" else estaciones}
 
 {extra}
   <!-- CTA final -->

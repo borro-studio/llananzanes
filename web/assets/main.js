@@ -13,9 +13,10 @@
   // Nav: sólida en cuanto el hero deja de verse
   const nav = document.querySelector(".nav");
   const hero = document.querySelector(".hero");
-  new IntersectionObserver(([e]) => nav.classList.toggle("is-solid", !e.isIntersecting), {
+  if (hero) new IntersectionObserver(([e]) => nav.classList.toggle("is-solid", !e.isIntersecting), {
     rootMargin: `-${nav.offsetHeight}px 0px 0px 0px`,
   }).observe(hero);
+  else nav.classList.add("is-solid"); // páginas sin foto de cabecera (legales)
 
   // Menú móvil
   const menu = document.querySelector(".menu");
