@@ -20,6 +20,8 @@ const LLN_REDIRECCIONES = [
 
 // Mapa del sitio con las páginas de esta web (sustituye al de WordPress y al de Yoast, que listaban la web anterior)
 add_filter('wp_sitemaps_enabled', '__return_false');
+remove_action('template_redirect', 'wp_redirect_sitemapxml', 0);   // WordPress manda /sitemap.xml a /wp-sitemap.xml
+remove_action('template_redirect', 'wp_redirect_sitemapxml');
 add_filter('robots_txt', function ($txt) {
     return trim(preg_replace('/^Sitemap:.*$/mi', '', $txt)) . "\nSitemap: " . home_url('/sitemap.xml') . "\n";
 }, 99999);
@@ -66,4 +68,4 @@ add_action('template_redirect', function () {
     header('Content-Type: text/html; charset=utf-8');
     echo $html;
     exit;
-});
+}, 0);
