@@ -8,6 +8,7 @@ if (!defined('LLN_MEDIA')) define('LLN_MEDIA', get_template_directory_uri() . '/
 // Web anterior (WordPress con Uncode) -> web nueva
 const LLN_REDIRECCIONES = [
     'la-casa'                       => '/#casas',
+    'galeria'                       => '/',
     'la-casa/casa-i'                => '/casa-i.html',
     'la-casa/casa-ii'               => '/casa-ii.html',
     'la-casa/casa-iii'              => '/casa-iii.html',
@@ -17,12 +18,32 @@ const LLN_REDIRECCIONES = [
     'reservar'                      => 'https://bookonline.pro/es/property/405750',
 ];
 
+// Mapa del sitio con las páginas de esta web (sustituye al de WordPress y al de Yoast, que listaban la web anterior)
+add_filter('wp_sitemaps_enabled', '__return_false');
+add_filter('robots_txt', function ($txt) {
+    return trim(preg_replace('/^Sitemap:.*$/mi', '', $txt)) . "\nSitemap: " . home_url('/sitemap.xml') . "\n";
+}, 99999);
+function lln_sitemap($dir) {
+    $paginas = array_merge(glob($dir . '*.html'), glob($dir . 'experiencias/*.html'));
+    header('Content-Type: application/xml; charset=utf-8');
+    status_header(200);
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($paginas as $f) {
+        $rel = substr($f, strlen($dir));
+        $url = $rel === 'index.html' ? home_url('/') : home_url('/' . $rel);
+        echo '  <url><loc>' . esc_url($url) . '</loc><lastmod>' . gmdate('Y-m-d', filemtime($f)) . "</lastmod></url>\n";
+    }
+    echo "</urlset>\n";
+}
+
 add_action('template_redirect', function () {
     $dir  = get_template_directory() . '/web/';
     $path = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
     $base = trim((string) parse_url(home_url(), PHP_URL_PATH), '/');      // WordPress en una subcarpeta
     if ($base !== '' && strpos($path, $base) === 0) $path = trim(substr($path, strlen($base)), '/');
-    // lo que no es una página (mapa del sitio, robots, feeds...) lo sigue gestionando WordPress
+    if ($path === 'sitemap.xml') { lln_sitemap($dir); exit; }
+    if ($path === 'wp-sitemap.xml' || $path === 'sitemap_index.xml') { wp_redirect(home_url('/sitemap.xml'), 301); exit; }
+    // lo que no es una página (robots, feeds...) lo sigue gestionando WordPress
     if (preg_match('#^(wp-|feed|.*\.(xml|txt|xsl)$)#', $path)) return;
 
     if (isset(LLN_REDIRECCIONES[$path])) {
