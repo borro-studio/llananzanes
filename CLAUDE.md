@@ -104,3 +104,7 @@ experiencias/senderismo-y-trekking.html con las 3 "rutas con historia" del clien
 - Experiencias sencillas (formato="simple" en experiencias.py): oso, aves, gastronomía (sin el 2.º párrafo, copiado por error de esquí), astronomía.
 - Tema: functions.php con redirecciones 301 de las URLs antiguas (/la-casa/..., /experiencias/sky-y-nieve/, /contacto/, /reservar/ → bookonline) y de las acabadas en "/" a .html. Probado con simulador Node (wpsim2), no en WordPress real (no hay PHP en el Mac).
 - Subida: el usuario inicia sesión en wp-admin (las credenciales no las escribe Claude); copia de seguridad antes; Apariencia → Temas → Subir tema.
+
+## PUBLICADA en rural-llananzanes.com (2026-12-03)
+Tema "Mirador de Llananzanes" (carpeta wp-content/themes/llananzanes) subido y activado por el usuario desde wp-admin. Copia de seguridad previa con UpdraftPlus (2026-12-03 11:26, descargada por el usuario). Vuelta atrás: activar "Rural Llananzanes" (uncode-child). Límite de subida del servidor: 100 MB. Comprobado en vivo: todas las páginas sin errores, redirecciones 301, 3D, aviso de nieve y saludos.
+Para cambios futuros: regenerar con los scripts, `_tools/tema.sh`, y subir el zip de nuevo (Apariencia → Temas → Añadir → Subir; WordPress pregunta si reemplazar el tema: sí).
