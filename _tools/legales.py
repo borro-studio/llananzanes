@@ -52,7 +52,29 @@ La reserva se realiza en el motor de reservas externo bookonline.pro, que aplica
 TERCEROS_REALES = """Este sitio web no tiene contratado ningún servicio de terceros que instale cookies al navegar por él.
 El único servicio externo que utiliza cookies es el motor de reservas bookonline.pro, al que se accede al pulsar «Reservar» y que aplica su propia política de cookies."""
 
+# En su web la página estaba "en redacción": se monta con lo que ya publican el motor de reservas
+# (bookonline.pro/es/property/405750: horarios, cancelación, normas) y su web anterior (cómo reservar, fianza de mascotas).
+CONDICIONES = """## Cómo reservar
+Puedes reservar de la forma que te resulte más cómoda:
+- En línea, en nuestro sistema de reservas, donde puedes consultar la disponibilidad y el precio de cada casa.
+- Por teléfono: +34 661 901 664 (Vero) o +34 660 867 462 (Dani). Estaremos encantados de ayudarte a organizar tu estancia.
+## Horarios
+- Entrada: de 16:00 a 22:00.
+- Salida: hasta las 12:00.
+## Cancelación
+Cancelación flexible, si anulas 30 días antes de la entrada al alojamiento.
+## Mascotas
+Se admiten mascotas previa consulta y autorización. Si viajas con mascota, consúltanos antes de reservar y te informaremos de las condiciones para tu estancia.
+La estancia con mascotas conlleva una fianza adicional de 150 €, sumada a la fianza general de la reserva.
+## Durante la estancia
+- Las casas son aptas para niños.
+- No se permiten fiestas ni eventos.
+- No se permite fumar en el interior.
+Puedes consultar todas las normas de uso y convivencia en la página Normas de la casa."""
+
 def ajustar(slug, t):
+    if slug == "condiciones-de-reserva":
+        return CONDICIONES
     if slug == "politica-de-cookies":
         a = t.index("En concreto este sitio web utiliza las siguientes cookies:")
         b = t.index("\n", t.index("NOTA IMPORTANTE:"))
@@ -61,6 +83,13 @@ def ajustar(slug, t):
         b = t.find("\n", t.index("NOTA IMPORTANTE:", a))
         t = t[:a] + TERCEROS_REALES + (t[b:] if b != -1 else "")
     return t
+
+def enlaces(slug, h):
+    if slug == "condiciones-de-reserva":
+        h = h.replace("nuestro sistema de reservas", '<a href="https://bookonline.pro/es/property/405750" target="_blank" rel="noopener">nuestro sistema de reservas</a>')
+        h = h.replace("la página Normas de la casa.", 'la página <a href="normas-de-la-casa.html">Normas de la casa</a>.')
+        h = h.replace("+34 661 901 664 (Vero)", '<a href="tel:+34661901664">+34 661 901 664</a> (Vero)').replace("+34 660 867 462 (Dani)", '<a href="tel:+34660867462">+34 660 867 462</a> (Dani)')
+    return h
 
 def main():
     orig = paginas_originales()
@@ -82,7 +111,7 @@ def main():
   <section class="legal">
     <div class="wrap">
       <div class="legal__txt">
-        {md(ajustar(slug, cuerpo(orig[url], titulo, tramo)))}
+        {enlaces(slug, md(ajustar(slug, cuerpo(orig[url], titulo, tramo))))}
       </div>
     </div>
   </section>
